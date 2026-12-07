@@ -1,16 +1,12 @@
 {
   "brand": "FaatScore",
   "domain": "https://faatscore.com",
-  "contactEmail": "contact@faatscore.com",
-  "company": {
-    "name": "À COMPLÉTER",
-    "legalForm": "À COMPLÉTER",
-    "capital": "À COMPLÉTER",
-    "address": "À COMPLÉTER",
-    "rcs": "À COMPLÉTER",
-    "vat": "À COMPLÉTER",
-    "publisher": "À COMPLÉTER",
-    "host": "À COMPLÉTER"
+  "contactEmail": "kai0896943839@gmail.com",
+  "publisher": {
+    "name": "Aakash Surana",
+    "status": "Personne physique",
+    "address": "Flat 4B, 24 Park Street, Taltala, Kolkata 700016, West Bengal, Inde",
+    "host": "Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis – https://vercel.com"
   },
   "googleAnalyticsId": "",
   "googleAdsId": "",

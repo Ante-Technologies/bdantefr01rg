@@ -13,7 +13,7 @@ Deploy the `dist/` folder to any static host. Configure the host to serve `404.h
 
 | File | Purpose |
 | --- | --- |
-| `site.config.json` | Brand, domain, contact e-mail, company details (legal notice), Google tag IDs, content review date |
+| `site.config.json` | Brand, domain, contact e-mail, publisher details (legal notice), Google tag IDs, content review date |
 | `data/operators.json` | Operators: official URL, `affiliateUrl`, products, description, optional `offer` + `offerVerifiedOn`, optional `rating` |
 | `pages/` | Page content (HTML fragments; first line holds title and meta description) |
 | `build.mjs` | Layout, operator cards and operator pages, sitemap, pre-launch warnings |
@@ -23,7 +23,7 @@ Deploy the `dist/` folder to any static host. Configure the host to serve `404.h
 
 The build prints a warning for each of the first three items until it is done.
 
-1. **Company details** – fill every `À COMPLÉTER` field in `site.config.json`. They feed the legal notice, privacy policy and contact page, which French law (LCEN) and Google both require to be real.
+1. **Publisher details** – the site is published by an individual; fill every `À COMPLÉTER` field under `publisher` in `site.config.json`. They feed the legal notice, privacy policy and contact page, which French law (LCEN) and Google both require to be real.
 2. **Domain and e-mail** – replace `example.fr`.
 3. **Affiliate links** – set `affiliateUrl` for each operator. Until then the button points to the operator's official site and is not labelled "Lien partenaire". Link directly; do not use cloaked redirects.
 4. **Operator list** – re-check every operator against the [ANJ list](https://anj.fr/offre-de-jeu-et-marche/operateurs-agrees) and remove any that is no longer licensed.

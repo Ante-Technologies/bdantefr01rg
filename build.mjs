@@ -127,7 +127,7 @@ const tokens = {
   brand: esc(cfg.brand), email: esc(cfg.contactEmail), domain: esc(cfg.domain),
   warning: WARNING, anj_list: ANJ_LIST, reviewed: frDate(cfg.lastReviewed),
   operators_table: operatorsTable(), operators_count: String(operators.length),
-  ...Object.fromEntries(Object.entries(cfg.company).map(([k, v]) => [`company_${k}`, esc(v)])),
+  ...Object.fromEntries(Object.entries(cfg.publisher).map(([k, v]) => [`publisher_${k}`, esc(v)])),
 };
 const fill = (s) => s.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in tokens ? tokens[k] : m));
 
@@ -166,7 +166,7 @@ fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nSitema
 
 // --- Contrôles avant mise en ligne -----------------------------------------
 const warn = [];
-if (JSON.stringify(cfg.company).includes('À COMPLÉTER')) warn.push('site.config.json : informations société incomplètes (mentions légales).');
+if (JSON.stringify(cfg.publisher).includes('À COMPLÉTER')) warn.push('site.config.json : informations éditeur incomplètes (mentions légales).');
 if (cfg.domain.includes('example')) warn.push('site.config.json : domaine et e-mail de contact à remplacer.');
 const noAff = operators.filter((o) => !o.affiliateUrl).map((o) => o.name);
 if (noAff.length) warn.push(`Liens partenaires manquants (lien officiel utilisé) : ${noAff.join(', ')}.`);
