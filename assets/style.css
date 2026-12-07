@@ -48,6 +48,9 @@ main p, main li { max-width: 46em; }
 .cta { text-align: right; }
 .btn { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 10px 16px; border-radius: 8px; border: 0; font-size: .95rem; cursor: pointer; }
 .btn:hover { background: var(--accent-dark); }
+.btn.geo-cta[aria-disabled] { background: #c7ccd6; color: #4a5263; cursor: not-allowed; }
+.geo-note { display: block; color: var(--muted); font-size: .75rem; margin-top: 4px; max-width: 22em; margin-left: auto; }
+.cta-box .geo-note { margin-right: auto; }
 .btn.secondary { background: #fff; color: var(--ink); border: 1px solid var(--ink); }
 .cta-note { display: block; color: var(--muted); font-size: .75rem; margin-top: 4px; }
 .cta-box { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 24px 0; text-align: center; }

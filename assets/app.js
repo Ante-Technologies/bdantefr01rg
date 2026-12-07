@@ -67,7 +67,35 @@
     o.querySelector('button').focus();
   }
 
+  // --- Contrôle de localisation : liens opérateurs actifs uniquement en France ----
+  // Par défaut les boutons sont désactivés ; ils ne deviennent des liens que si
+  // /api/geo (pays déduit de l'adresse IP par l'hébergeur) confirme la France.
+  function geoCheck() {
+    var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    var override = local && /[?&]geo=FR\b/.test(location.search); // aperçu local uniquement
+    var p = override ? Promise.resolve({ allowed: true }) :
+      fetch('/api/geo', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : { allowed: false }; });
+    p.catch(function () { return { allowed: false }; }).then(function (g) {
+      document.querySelectorAll('.geo-cta').forEach(function (s) {
+        var note = s.parentNode.querySelector('.geo-note');
+        if (g && g.allowed === true) {
+          var a = document.createElement('a');
+          a.className = 'btn';
+          a.href = s.getAttribute('data-href');
+          a.target = '_blank';
+          a.rel = s.getAttribute('data-rel');
+          a.textContent = s.textContent;
+          s.parentNode.replaceChild(a, s);
+          if (note) note.remove();
+        } else if (note) {
+          note.textContent = 'Les services de cet opérateur sont réservés aux personnes situées en France. Lien désactivé depuis votre localisation.';
+        }
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    geoCheck();
     var toggle = document.querySelector('.nav-toggle'), nav = document.getElementById('nav');
     toggle.addEventListener('click', function () {
       toggle.setAttribute('aria-expanded', String(nav.classList.toggle('open')));

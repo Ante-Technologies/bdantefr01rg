@@ -40,6 +40,8 @@ const NAV = [
   ['/a-propos.html', 'À propos'],
 ];
 
+const licenceLine = (o) => `${esc(o.name)} – ${esc(o.company)}, ${o.licence ? 'agrément ANJ n° ' + esc(o.licence) : 'opérateur agréé ANJ'}`;
+
 function layout({ title, description, url, body }) {
   const nav = NAV.map(([href, label]) => `<a href="${href}"${href === url ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   return `<!DOCTYPE html>
@@ -72,7 +74,10 @@ ${body}
 <footer class="footer">
   <div class="wrap">
     <p><strong>${esc(cfg.brand)}</strong> est un site indépendant d’information et de comparaison. Nous ne proposons aucun jeu d’argent et n’acceptons aucune mise. Nous référençons uniquement des opérateurs agréés par l’<a href="${ANJ_LIST}" target="_blank" rel="noopener">Autorité nationale des jeux (ANJ)</a>. Certains liens sont des liens partenaires : nous pouvons percevoir une commission si vous ouvrez un compte, sans coût pour vous.</p>
+    <p><strong>Opérateurs référencés et agréments :</strong> ${operators.map(licenceLine).join(' · ')}. <a href="${ANJ_LIST}" target="_blank" rel="noopener">Liste officielle de l’ANJ</a></p>
+    <p>Éditeur et responsable du traitement des données : ${esc(cfg.publisher.name)}.</p>
     <p class="footer-links">
+      <a href="/conditions-utilisation.html">Conditions d’utilisation</a>
       <a href="/mentions-legales.html">Mentions légales</a>
       <a href="/confidentialite.html">Politique de confidentialité</a>
       <a href="/cookies.html">Cookies</a>
@@ -90,7 +95,8 @@ ${body}
 // --- Blocs opérateurs -------------------------------------------------------
 const cta = (o, label = `Voir le site ${o.name}`) => {
   const partner = Boolean(o.affiliateUrl);
-  return `<a class="btn" href="${esc(o.affiliateUrl || o.url)}" target="_blank" rel="${partner ? 'sponsored ' : ''}nofollow noopener">${esc(label)}</a>
+  return `<span class="btn geo-cta" role="link" aria-disabled="true" data-href="${esc(o.affiliateUrl || o.url)}" data-rel="${partner ? 'sponsored ' : ''}nofollow noopener">${esc(label)}</span>
+<small class="geo-note">Lien réservé aux personnes situées en France (vérification de la localisation requise).</small>
 <small class="cta-note">${partner ? 'Lien partenaire · ' : ''}18+ · ${esc(o.domain)}</small>`;
 };
 
@@ -123,7 +129,7 @@ function operatorPage(o) {
 <table class="facts">
   <tr><th>Société exploitante</th><td>${esc(o.company)}</td></tr>
   <tr><th>Site officiel</th><td>${esc(o.domain)}</td></tr>
-  <tr><th>Agrément</th><td>Opérateur agréé par l’ANJ – <a href="${ANJ_LIST}" target="_blank" rel="noopener">vérifier sur anj.fr</a></td></tr>
+  <tr><th>Agrément</th><td>${o.licence ? 'Agrément ANJ n° ' + esc(o.licence) + ' (paris sportifs)' : 'Opérateur agréé par l’ANJ'} – <a href="${ANJ_LIST}" target="_blank" rel="noopener">vérifier sur anj.fr</a></td></tr>
   <tr><th>Activités en France</th><td>${o.products.map(esc).join(', ')}</td></tr>
   <tr><th>Âge minimum</th><td>18 ans</td></tr>
 </table>

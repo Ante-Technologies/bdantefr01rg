@@ -41,6 +41,13 @@ Every build downloads the ANJ's public blocklist of illegal gambling sites (`blo
 - `SKIP_BLOCKLIST=1 npm run build` skips the check for offline local previews only. Never deploy that build.
 - **Daily run:** `.github/workflows/daily-rebuild.yml` triggers a Vercel rebuild every day. It needs the repository on GitHub, connected to the Vercel project, with a Vercel Deploy Hook URL (Project → Settings → Git → Deploy Hooks) saved as the GitHub secret `VERCEL_DEPLOY_HOOK_URL`. GitHub pauses scheduled workflows after 60 days without repository activity; re-enable it from the Actions tab if that happens.
 
+## Location check
+
+Operator buttons are rendered disabled in the HTML. `assets/app.js` asks `/api/geo` (a Vercel function reading Vercel's `x-vercel-ip-country` header) and turns them into links only for visitors in France or its overseas departments. Anywhere else, or if the country cannot be determined, they stay disabled with a notice. Page content is identical for everyone and nothing redirects.
+
+- Works only on Vercel. On any other host the buttons stay disabled.
+- Local preview: open `http://localhost:8080/?geo=FR` to see the French version. The override works on localhost only.
+
 ## Google Ads
 
 - **Certification is mandatory.** Gambling-related ads, including comparison/affiliate sites, cannot run in France until the Google Ads account is certified for "online gambling-promoting content". Apply from inside the Google Ads account, and target France only.
