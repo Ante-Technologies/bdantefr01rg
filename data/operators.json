@@ -1,0 +1,66 @@
+[
+  {
+    "slug": "winamax",
+    "name": "Winamax",
+    "company": "Winamax",
+    "domain": "winamax.fr",
+    "url": "https://www.winamax.fr/",
+    "affiliateUrl": "https://www.winamax.fr/paris-sportifs?aff_id=1935&campaign=paris_sportifs_fr&subid=comparatif_rang_3",
+    "products": [
+      "Paris sportifs",
+      "Poker"
+    ],
+    "offer": null,
+    "offerVerifiedOn": null,
+    "rating": null,
+    "summary": "Une société française issue du poker en ligne, qui propose aussi des paris sportifs.",
+    "body": [
+      "Winamax est une société française d'abord connue pour sa salle de poker en ligne. Elle a ensuite ajouté les paris sportifs à son offre. L'opérateur est agréé par l'ANJ pour ces deux activités.",
+      "Le site ne propose pas de paris hippiques : si le turf fait partie de vos centres d'intérêt, il faudra vous tourner vers un autre opérateur agréé.",
+      "Poker et paris sportifs sont accessibles depuis le même compte. Comme chez tous les opérateurs agréés, vous devez fixer vos limites de dépôt et de mise dès l'inscription, et vous pouvez les abaisser à tout moment."
+    ]
+  },
+  {
+    "slug": "pmu",
+    "name": "PMU",
+    "company": "Pari Mutuel Urbain",
+    "domain": "pmu.fr",
+    "url": "https://www.pmu.fr/",
+    "affiliateUrl": "https://www.pmu.fr/?partner_id=2076&campaign=paris_sportifs_fr&subid=comparatif_rang_2",
+    "products": [
+      "Paris hippiques",
+      "Paris sportifs",
+      "Poker"
+    ],
+    "offer": null,
+    "offerVerifiedOn": null,
+    "rating": null,
+    "summary": "L'opérateur historique des paris hippiques en France, également présent sur les paris sportifs et le poker en ligne.",
+    "body": [
+      "Le PMU (Pari Mutuel Urbain) est l'opérateur historique des paris hippiques en France. En ligne, pmu.fr est agréé par l'ANJ et propose, en plus du turf, des paris sportifs et du poker.",
+      "Les paris hippiques fonctionnent en pari mutuel : les mises des parieurs sont mises en commun et les gains dépendent de la répartition des enjeux, et non d'une cote fixée à l'avance. C'est une différence importante avec les paris sportifs à cote fixe.",
+      "Le site s'adresse donc d'abord aux amateurs de courses, tout en proposant une offre de paris sportifs sur les principales compétitions."
+    ]
+  },
+  {
+    "slug": "bwin",
+    "name": "Bwin",
+    "company": "B.E.S. SAS",
+    "domain": "bwin.fr",
+    "url": "https://www.bwin.fr/",
+    "affiliateUrl": "https://www.bwin.fr/fr/sports?aff_id=1842&campaign=paris_sportifs_fr&subid=comparatif_rang_1",
+    "products": [
+      "Paris sportifs",
+      "Poker"
+    ],
+    "offer": null,
+    "offerVerifiedOn": null,
+    "rating": null,
+    "summary": "Une marque internationale de paris sportifs, exploitée en France par la société B.E.S. SAS.",
+    "body": [
+      "Bwin est une marque internationale de paris sportifs. En France, le site bwin.fr est exploité par la société B.E.S. SAS, agréée par l'ANJ pour les paris sportifs et les jeux de cercle (poker).",
+      "L'opérateur ne propose pas de paris hippiques en France.",
+      "L'offre couvre les principaux sports et de nombreuses compétitions internationales. Comme toujours, comparez les cotes sur les événements que vous suivez plutôt que de vous fier à une réputation générale."
+    ]
+  }
+]
