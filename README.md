@@ -16,6 +16,7 @@ Deploy the `dist/` folder to any static host. Configure the host to serve `404.h
 | `site.config.json` | Brand, domain, contact e-mail, publisher details (legal notice), Google tag IDs, content review date |
 | `data/operators.json` | Operators: official URL, `affiliateUrl`, products, description, optional `offer` + `offerVerifiedOn`, optional `rating` |
 | `pages/` | Page content (HTML fragments; first line holds title and meta description) |
+| `blocklist.mjs` | Downloads and parses the ANJ blocklist; matches operators against it |
 | `build.mjs` | Layout, operator cards and operator pages, sitemap, pre-launch warnings |
 | `assets/` | CSS, and JS for the 18+ gate, cookie consent (Google Consent Mode v2) and mobile menu |
 
@@ -31,6 +32,14 @@ The build prints a warning for each of the first three items until it is done.
 6. **Ratings** – `rating` is empty on purpose. Add scores only if you have actually assessed the operators against the criteria on the method page.
 7. **Google tags** – set `googleAnalyticsId` / `googleAdsId`. Tags load only after the visitor accepts cookies.
 8. **Legal review** – have the legal pages checked by a French lawyer.
+
+## ANJ blocklist sync
+
+Every build downloads the ANJ's public blocklist of illegal gambling sites (`blocklist.mjs`) and removes any operator in `data/operators.json` whose domain, official URL or affiliate URL is on it. The date of the last check is shown on the method page.
+
+- The build **fails** if the list cannot be downloaded or its format changes, so an unchecked version is never published; the previous deployment stays live.
+- `SKIP_BLOCKLIST=1 npm run build` skips the check for offline local previews only. Never deploy that build.
+- **Daily run:** `.github/workflows/daily-rebuild.yml` triggers a Vercel rebuild every day. It needs the repository on GitHub, connected to the Vercel project, with a Vercel Deploy Hook URL (Project → Settings → Git → Deploy Hooks) saved as the GitHub secret `VERCEL_DEPLOY_HOOK_URL`. GitHub pauses scheduled workflows after 60 days without repository activity; re-enable it from the Actions tab if that happens.
 
 ## Google Ads
 

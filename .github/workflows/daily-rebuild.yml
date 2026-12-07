@@ -1,0 +1,19 @@
+name: Daily rebuild (ANJ blocklist sync)
+
+# Triggers a fresh Vercel production build every day. The build downloads the ANJ
+# blocklist and drops any listed operator whose domain appears on it.
+on:
+  schedule:
+    - cron: '17 4 * * *' # every day at 04:17 UTC
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel deploy hook
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "VERCEL_DEPLOY_HOOK_URL secret is not set"; exit 1; fi
+          curl --fail --silent --show-error -X POST "$HOOK"

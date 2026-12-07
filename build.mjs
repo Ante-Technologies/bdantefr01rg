@@ -2,11 +2,28 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { fetchBlocklist, isBlocked, BLOCKLIST_PAGE } from './blocklist.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 const cfg = JSON.parse(read('site.config.json'));
-const operators = JSON.parse(read('data/operators.json'));
+const allOperators = JSON.parse(read('data/operators.json'));
+
+// Synchronisation avec la liste noire de l'ANJ : tout opérateur dont le domaine y figure est retiré.
+// Le build échoue si la liste est inaccessible, pour ne jamais publier une version non vérifiée
+// (SKIP_BLOCKLIST=1 uniquement pour un aperçu local hors ligne).
+let blocklist = null;
+if (process.env.SKIP_BLOCKLIST === '1') {
+  console.warn('⚠ Liste noire ANJ non vérifiée (SKIP_BLOCKLIST=1) – ne pas publier ce build.');
+} else {
+  try { blocklist = await fetchBlocklist(); } catch (e) {
+    console.error('✖ Liste noire ANJ inaccessible : ' + e.message + '. Build interrompu.');
+    process.exit(1);
+  }
+}
+const removed = blocklist ? allOperators.filter((o) => isBlocked(o, blocklist)) : [];
+const operators = allOperators.filter((o) => !removed.includes(o));
+const today = new Date().toISOString().slice(0, 10);
 const dist = path.join(root, 'dist');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -127,6 +144,10 @@ const tokens = {
   brand: esc(cfg.brand), email: esc(cfg.contactEmail), domain: esc(cfg.domain),
   warning: WARNING, anj_list: ANJ_LIST, reviewed: frDate(cfg.lastReviewed),
   operators_table: operatorsTable(), operators_count: String(operators.length),
+  blocklist_page: BLOCKLIST_PAGE,
+  blocklist_status: blocklist
+    ? `Dernière vérification automatique : ${frDate(today)} (${blocklist.size.toLocaleString('fr-FR')} adresses dans la liste noire, aucune ne correspond aux opérateurs présentés).`
+    : 'Vérification automatique non effectuée pour cette version.',
   ...Object.fromEntries(Object.entries(cfg.publisher).map(([k, v]) => [`publisher_${k}`, esc(v)])),
 };
 const fill = (s) => s.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in tokens ? tokens[k] : m));
@@ -171,4 +192,6 @@ if (cfg.domain.includes('example')) warn.push('site.config.json : domaine et e-m
 const noAff = operators.filter((o) => !o.affiliateUrl).map((o) => o.name);
 if (noAff.length) warn.push(`Liens partenaires manquants (lien officiel utilisé) : ${noAff.join(', ')}.`);
 console.log(`${urls.length} pages générées dans dist/`);
+if (blocklist) console.log(`Liste noire ANJ vérifiée : ${blocklist.size} adresses, ${removed.length} opérateur(s) retiré(s).`);
+removed.forEach((o) => console.warn(`⚠ ${o.name} retiré : domaine présent dans la liste noire ANJ.`));
 warn.forEach((w) => console.warn('⚠ ' + w));
