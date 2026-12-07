@@ -42,7 +42,7 @@
       "Les paris hippiques fonctionnent en pari mutuel : les mises des parieurs sont mises en commun et les gains dépendent de la répartition des enjeux, et non d'une cote fixée à l'avance. C'est une différence importante avec les paris sportifs à cote fixe.",
       "Le site s'adresse donc d'abord aux amateurs de courses, tout en proposant une offre de paris sportifs sur les principales compétitions."
     ],
-    "licence": null
+    "licence": "0002-PS-2010-06-07"
   },
   {
     "slug": "bwin",
@@ -64,6 +64,6 @@
       "L'opérateur ne propose pas de paris hippiques en France.",
       "L'offre couvre les principaux sports et de nombreuses compétitions internationales. Comme toujours, comparez les cotes sur les événements que vous suivez plutôt que de vous fier à une réputation générale."
     ],
-    "licence": null
+    "licence": "0001-PS-2010-06-07"
   }
 ]
